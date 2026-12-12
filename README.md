@@ -12,7 +12,7 @@ node --test
 python -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080/ or http://localhost:8080/pt-br/. Run the build again after changing the templates or static assets. Deploy only the contents of `dist/` at the site root, with directory indexes enabled. All pages have their own URLs and static HTML.
+Open http://localhost:8080/ or http://localhost:8080/pt-br/. Run the build again after changing the templates or static assets. Deploy only the contents of `dist/` with directory indexes enabled. Links also work under a project subdirectory. All pages have their own URLs and static HTML.
 
 ## Release data
 
@@ -21,3 +21,7 @@ The browser reads public releases from GeppLabs/GeppIO through the GitHub REST A
 ## Assets
 
 Gepp is the GeppIO mascot. The workshop illustration was made for this site using the mascot as a reference. The interactive workbench is an illustration built with HTML and CSS. Inter is self-hosted under the SIL Open Font License, included in `site/assets/Inter-LICENSE.txt`.
+
+## GitHub Pages
+
+Publish the contents of `dist/` (including `.nojekyll`) to the root of the `gh-pages` branch. Keep the source on `main`. Rebuild and update the publishing branch after changes to templates or assets. App releases refresh directly from GitHub without a site rebuild.

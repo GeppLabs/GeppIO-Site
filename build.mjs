@@ -47,6 +47,12 @@ for(const pt of [false,true]){
 <footer><div class="wrap footer">${brand}<p>© ${new Date().getUTCFullYear()} GeppLabs</p><a href="${base}docs/">${t('Guides','Guias')}</a><a href="${repo}/issues">${t('Report an issue','Relatar problema')}</a><a href="${repo}/blob/main/LICENSE">Apache 2.0</a><a href="${repo}">${i('github')} GitHub</a></div></footer>
 </body></html>`
     mkdirSync('dist'+base+path,{recursive:true})
-    writeFileSync('dist'+base+path+'index.html',file)
+    // Keep a single artifact usable on both custom domains and project Pages.
+    const depth=(base+path).split('/').filter(Boolean).length
+    const root='../'.repeat(depth)||'./'
+    const portable=file.replace(/(href|src|content)="\//g,(_,attr)=>attr+'="'+root)
+    writeFileSync('dist'+base+path+'index.html',portable)
   }
 }
+
+writeFileSync('dist/.nojekyll','')

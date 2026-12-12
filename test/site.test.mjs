@@ -44,8 +44,12 @@ for(const lang of ['en','pt-BR']){
       assert.equal(html.match(/<h1>/g).length,1)
       for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
         if(url.startsWith('https://'))continue
-        const [path,hash]=url.split('#')
-        const target=path?'dist'+path+(path.endsWith('/')?'index.html':''):'dist'+root+route+'index.html'
+        const prefix='/GeppIO-Site/'
+        const resolved=new URL(url,'https://example.org'+prefix+root.slice(1)+route)
+        assert.ok(resolved.pathname.startsWith(prefix),url+' left the project path')
+        const path=resolved.pathname.slice(prefix.length)
+        const hash=resolved.hash.slice(1)
+        const target='dist/'+path+(!path||path.endsWith('/')?'index.html':'')
         assert.ok(existsSync(target),target)
         if(hash)assert.ok(read(target).includes('id="'+hash+'"'),url)
       }

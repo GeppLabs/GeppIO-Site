@@ -122,7 +122,7 @@ async function init(){
   if(!$('#binary')&&!$('#versions')&&!$('[data-version]'))return
   const live=fetchReleases().catch(()=>null)
   try{
-    const rows=normalize(await (await fetch('/snapshot.json')).json())
+    const rows=normalize(await (await fetch(new URL('./snapshot.json',import.meta.url))).json())
     show(rows)
     if($('.sync'))$('.sync').textContent=t('Checking GitHub…','Consultando GitHub…')
     const updated=await live
