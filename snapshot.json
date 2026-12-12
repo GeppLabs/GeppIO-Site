@@ -1,0 +1,100 @@
+[
+  {
+    "tag_name": "v0.2.0-beta.65",
+    "body": "- GeppIO works with Git 3: any Git 3 release is accepted, and Git 2 from 2.45 on. Git 2.40 to 2.44 and Git 4 or later now show the Git version message, which names 2.45 as the minimum instead of 2.40.\n- Git repositories whose references are kept in `reftable` work as other repositories: the Explorer's letters, the Git panel's changes, comparisons, the history, Stage and Unstage, in either object format. This includes the repositories Git 3 creates by default, with SHA-256 objects and `reftable` references. Before, such a repository showed the Git configuration or metadata message.\n- Git itself now reads the current branch and its commit, in every repository. A current branch that points to another branch reads and shows the branch it points to, as Git does, in the Git panel (which showed the Git metadata message since 0.2.0-beta.63) and in the history (which always showed it). A branch file that holds its commit in uppercase, or followed by a space and more text, reads as the commit Git takes from it; before, the Git panel showed the Git metadata message since 0.2.0-beta.63, and the history always did.\n- A repository whose `packed-refs` file is not laid out exactly as Git writes it now shows the Git metadata message in the Git panel and the history, whether or not the current branch is packed. For example: a row named with the other object format's length, a first line that is not Git's `# pack-refs with:` header, a comment or an empty line after it, a last line without a line break, a reference name with a space or a control character, a peeled line that does not follow its reference, or rows out of the order the file declares. Before, when the current branch was packed, Git could miss it, take it for one without commits and list every file as added, and a SHA-256 repository with a row of the other length said Git could not be queried; when the current branch was not packed, most such files were read as usual. A current branch or detached commit that Git cannot read, a `HEAD` that names neither a branch nor a commit, and a current branch or detached `HEAD` that names a tree or a blob (Git's objects for a folder and a file) instead of a commit show the same message; before, Git was left to read the last. A current branch that names an annotated tag now reads as the tag's commit, as Git reads it; before, its history showed the Git metadata message.\n- The history's next page, a commit's details and a comparison from the history say that the folder or the Git query changed when any branch, tag or other reference changed since the history was read; before, only the current branch (or, when it was packed, the whole `packed-refs` file) counted. A Git check that meets a `reftable` update in progress says the same.\n- Each Git check of the project, each history read, Stage and Unstage start two more short Git programs, which read the current branch (four on a branch without commits).\n- The rest is test tooling: the test repositories name their reference format, and the SHA-256 application case runs on a repository with Git 3's defaults, SHA-256 objects and `reftable` references.\n\n",
+    "published_at": "2026-12-12T02:17:39Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.64",
+    "body": "- Stage and Unstage work in Git repositories of the SHA-256 object format as in other repositories: a modified, new or deleted file, and an empty file created or deleted. Before, each change there said that special indexes do not allow the action.\n- Before Git reads a repository's index, GeppIO checks that the index belongs to the repository's object format: by its checksum, or by its entries when it was written without one. An index of the other format, or one whose checksum does not match its content, now shows the Git index message; before, Git could misread it and show wrong changes.\n- Stage and Unstage write only when the Git that GeppIO runs reads the repository's object format (otherwise the Git configuration message shows), and when the repository's configuration and index are still the ones the action was prepared from (otherwise the Git index message, or the message that the folder or the Git query changed). The patch they apply must have exactly the shape of one file's change and name exactly its two versions. In each case nothing is written.\n- When Stage or Unstage is refused because of the repository's object folder (for example after Git packed its objects with their extra files), the Git metadata message now shows, and a refused patch or index shows the Git index message; before, both said the working tree held an unsupported file or name. A repository whose `index` is not a plain file, or whose `HEAD` or `packed-refs` is a folder, shows the Git index or metadata message before Git runs; before, Git was asked to read it.\n- The rest is test tooling: the SHA-256 application case also stages and unstages a file.\n\n",
+    "published_at": "2026-12-11T23:52:25Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.63",
+    "body": "- GeppIO reads Git repositories of the SHA-256 object format, GeppIO's own included: the Explorer's letters, the Git panel's changes, comparisons and the history work there as in other repositories. Before, such a repository showed the Git metadata message. Stage and Unstage are not offered in it yet: each change says that special indexes do not allow the action.\n- Every object name GeppIO reads from a repository must have the length of the repository's format, and Git never fetches a missing object for GeppIO. A current branch or detached commit named with the other format's length now shows the Git metadata message; before, Git could list every file as added.\n- A current branch that points to another branch, or whose file holds anything but its commit's name in lowercase, now shows the Git metadata message too, until a later version lets Git read the branch; before, its changes showed. The history already refused it.\n- The rest is test tooling: the test repositories name their object format, an application case covers a SHA-256 repository, and a timed run measures a save to its Git result in one.\n\n",
+    "published_at": "2026-12-11T21:32:16Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.62",
+    "body": "- Nothing changes in what you see. GeppIO's repository now has a SHA-256 history: `GeppLabs/GeppIO` holds every version with new commit ids, and the earlier history up to 0.2.0-beta.61 stays read-only in `GeppLabs/GeppIO-legacy`. The guidance for agents and the Git documentation name the new repository, and the repository checks confirm it.\n- The agents' settings now refuse a push whose arguments contain a colon, such as one that deletes a branch on GitHub or writes to another branch. Before, that rule matched nothing.\n- The performance baselines name the commits by their new ids, and the recorded size of the release executable is the one the checks measured for 0.2.0-beta.61: 24,121,856 bytes.\n\n",
+    "published_at": "2026-12-11T19:01:52Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.61",
+    "body": "- The Explorer opens folders of any size whole: a folder with more than 512 items no longer shows \"Explorer limit exceeded\". Listing a folder is faster.\n- The Explorer shows at most 100,000 items at a time. A listing that would pass it stops and says \"The Explorer shows at most 100,000 items. Open a smaller folder.\" Creating a file or folder at that point says the same, before anything is written.\n- A folder 32 levels below the project folder says \"The Explorer lists folders up to 31 levels below the project folder.\"\n- A folder whose items would take more memory than the Explorer allows (very long names, or a project folder very deep below its drive) says \"This folder is too large for the Explorer. Open a smaller folder.\", and so does creating an item there, before anything is written.\n- The Explorer's counts are written with the language's digit grouping: \"Listing… 4,096 items\" in English, \"Listando… 4.096 itens\" in Portuguese, and the same in the count said when a listing ends.\n- While a project folder you just opened is listing, its progress (\"Listing… N items\") and Stop show on the line under the tree.\n- An item removed while its folder is being listed is left out of the listing instead of making the whole folder fail. A folder that names the same item twice, as some network folders and folders provided by other programs can, is refused as not supported.\n- A file's rename pencil now shows on the row under the pointer, as intended, and not only on the selected row.\n- The rest is test tooling: timed runs of a folder of 20,000 files (its listing and its scroll) and of the memory with about 25,000 and 100,000 items, and measurements run on demand of a listing's time per item, the memory per item and the memory while a folder of 200,000 items lists.\n\n",
+    "published_at": "2026-12-11T17:28:29Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.60",
+    "body": "- Nothing changes in what you see: an intermittent failure of the checks, in the test that moves a widget by keyboard and then clicks Undo, is fixed. Tests that open windows in English and in Portuguese at the same time no longer change each other's interface language, the application's tests open their windows in Portuguese on every machine unless a test asks for English, and a click or a drag in a test whose target moves away, goes or takes no room just before the press now fails and names it.\n- A pushed tag no longer runs the checks again: a pre-release is tagged only on a commit whose checks on `main` passed.\n\n",
+    "published_at": "2026-12-11T17:28:24Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.59",
+    "body": "- Git's letters in the Explorer and the lines of the Git panel stay while Git checks the project again after a save, a change made in the Explorer or Refresh Git: the new result replaces them in one step. Before, they disappeared until Git answered.\n- While that check waits to run, a change's Stage and Unstage buttons and its comparison wait for it too, and come back with the new result. Opening another project still clears the previous project's letters at once, and a check that fails still shows its message in their place.\n- The rest is test tooling: the timed runs measure a save to the Git result that follows it, in repositories of 1,000 and 10,000 files, and a file opened from the Explorer to its first frame with the text, at 64 KiB and 1 MiB; the test state says how long each phase of a Git check took and how many Git programs it started; the test channel times the frames since its last input and when a document's text or a Git result first showed.\n\n",
+    "published_at": "2026-12-11T17:28:20Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.58",
+    "body": "- The Explorer can show the progress of a long listing: from 4,096 items on, a line under the folder counts the items listed so far (\"Listing… N items\") next to a Stop button. The Explorer lists at most 512 items in a folder for now, so this line does not show yet.\n- Stop ends the listing within a moment and changes nothing in the folder it was listing: a folder opened for the first time stays closed, and the line under the tree says \"Listing stopped.\" The listing appears whole and sorted when it ends, so no item changes place while it runs.\n- Closing the window stops a listing in progress, and a restoration of the previous project that is still looking up its files. A refresh that is stopped keeps the folders it had finished.\n- When a listing that showed its progress ends, the line under the tree says how many items it listed, and a screen reader hears it.\n- In the component library, a tree can show one child added under a node, or take one away, asking its host about that child alone.\n\n",
+    "published_at": "2026-12-11T17:28:15Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.57",
+    "body": "- The Explorer keeps the item under its cursor in view when the tree gets shorter: an item you create no longer ends up just below the view when the Git line above the tree grows a moment later.\n- In the component library, a list or a tree can keep the row under its cursor in view when it gets shorter, scrolling only as far as that needs.\n- The rest is test tooling: the Explorer's timed scenarios follow the tree's own scroll position, a new one scrolls it with the pointer resting on its scroll bar, the test channel's scroll can leave the pointer resting elsewhere in its window (a resting point outside it is refused), and the test state lists the Explorer's first 256 items.\n\n",
+    "published_at": "2026-12-11T17:28:11Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.56",
+    "body": "- The Explorer draws only the rows on screen and a few more, however many items its folders show, so scrolling a large tree costs the same as scrolling a small one. Its limits stay as they were, and so does its look.\n- One press opens a file, or opens or closes a folder, as soon as the button goes down. Space still opens a file or opens and closes a folder, and each level is still indented by 12 pixels.\n- New keys in the Explorer: Page Up and Page Down move a page; Ctrl+Home and Ctrl+End go to the first and last item; typing the first letters of a name jumps to it; a held Enter acts once.\n- A press on a folder's triangle opens or closes the folder and does nothing else.\n- The Explorer's scroll bar is the one the lists use, and it is always there.\n- With a screen reader, the Explorer's tree keeps the focus and announces the item under its cursor as its current item, which is also the selected one (the open file keeps its highlight); items far outside the view are not in the accessibility tree, and each item says its place among its siblings. An empty folder's line and a folder's refused listing are items of the tree; the arrow keys pass over the empty folder's line, and Enter on a refused listing tries it again.\n- Creating or renaming an item scrolls it into view.\n- In the component library, a tree's host can style each row as a whole, draw a row across the whole row, have the cursor and type-ahead pass over rows that only tell something, give rows the height of their content, and choose the colour of the triangles; a second tree can show the same rows with its own scroll and cursor; a list or a tree can be drawn inert (no focus, keys or presses, but it scrolls) or locked (no input at all). A tree's hierarchy (its nodes' children) is a trait of its own. Rows measured at the usual height no longer cost a pass over every row when the rows change, and a tooltip can show without easing its hover.\n\n",
+    "published_at": "2026-12-11T17:28:06Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.55",
+    "body": "- Nothing changes in what you see.\n- The component library's tree tells its host after each time it folds or unfolds an item, by a key, a click or its triangle, and the host can fold or unfold an item by its key, so the host's own record of the open items and the tree's stay the same.\n- A host can list a folder's contents only when it is opened and hand them to the tree once it has them. The tree then asks the host only about that folder's items; finding the folder and moving the rows after it are done in memory, at a cost in proportion to the rows shown. The cursor and the rows on screen stay where they were, and the tree forgets the open state of items that went.\n- The tree can also, when its host asks: open an item or fold and unfold it with a single click; let Space do what Enter does, through a key binding the host can change (Ctrl+Space then types the space of a name being typed to jump to a row); indent each level by the host's own amount, and keep a minimum width for each row's content in a narrow tree by shrinking the indentation of deep rows; give each row a description that assistive technology reads after its name; and answer that jump by name from the host's own index of names. Without the host asking, the tree behaves as before.\n- In the component library's lists and trees, a key or a click that comes after the host changed the rows and before they are drawn again acts on the row it was meant for.\n\n",
+    "published_at": "2026-12-11T17:28:02Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.54",
+    "body": "- Nothing changes in the application.\n- Each delivered version is published on GitHub as a pre-release: the tag `v<version>` on its commit, with the notes of its entry here. `scripts/release.sh <version>` publishes it once the checks of that commit have passed, and refuses a version that is not on the main branch, whose checks did not pass, or that is already released. A pre-release carries no file.\n- The stored formats, the plugin API and the plugin manifest become a stable contract from the first release the owner marks as stable. A public repository and its pre-releases do not make them stable: through the whole beta they may still change without migration.\n- `SECURITY.md` says how to report a security problem privately, which versions receive fixes during the beta, and what counts as one.\n\n",
+    "published_at": "2026-12-11T17:27:57Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.53",
+    "body": "- Nothing changes in what you see.\n- The Explorer's tree is no longer copied whole for search, Quick Open, the terminal and the project reports: the copy of the folder grant those features take carries only the project folder, which they revalidate exactly as before, and it refuses anything below it.\n- Starting an Explorer operation no longer copies every listed entry: a copy of the Explorer's state shares the folders' listings, so its cost follows the number of listed folders.\n- The Explorer's state can be read by index, folder by folder, with a revision that changes exactly when the rows of the tree change; the tree on screen does not use it yet.\n\n",
+    "published_at": "2026-12-11T17:27:52Z",
+    "prerelease": true,
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0-beta.52",
+    "body": "- Nothing changes in the application.\n- The timed runs also scroll the Explorer at 1,024 and 2,048 entries besides its 4,096, so its cost can be followed as the list grows; a scrolled list's run notes how many elements the frame recorded, or that it recorded more than it keeps.\n- `tests/perf/baselines.json` records the memory baseline of the owner's machine class: the private bytes of the empty Workbench and of GeppIO Code with a project and two 1 MiB documents, at rest, on the optimised test build, with their difference, the date, version and commit they were taken on, and the conditions under which a later measurement can be compared with them. The release executable's recorded size stays in `xtask/release-size.txt`, which the file names. The timed runs do not compare with the baseline yet.\n",
+    "published_at": "2026-12-11T17:27:48Z",
+    "prerelease": true,
+    "assets": []
+  }
+]
